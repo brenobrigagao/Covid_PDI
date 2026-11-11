@@ -1,0 +1,8 @@
+numpy
+pandas
+scipy
+scikit-image
+scikit-learn
+xgboost
+opencv-python
+tqdm

@@ -1,4 +1,3 @@
-
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -57,11 +56,8 @@ MORPH = [
     "circularity_ii",
     "compactness",
     "dispersion",
-    "sd_image",
     "shape_index",
     "thin_ratio",
-    "solidity",
-    "extent",
 ]
 
 FEATURE_GROUPS = {

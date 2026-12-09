@@ -1,4 +1,3 @@
-
 import cv2
 import numpy as np
 
@@ -96,6 +95,7 @@ def texture_features(img, mask):
     return {
         "contrast": (P * (i - j) ** 2).sum(),
 
+        # calculada, mas fora da lista TEXTURE da config (nao entra nos modelos)
         "dissimilarity": (P * np.abs(i - j)).sum(),
 
         "correlation": correlation,
@@ -131,10 +131,12 @@ def texture_features(img, mask):
 
 
 # ============================================================
-# MORPHOLOGICAL FEATURES
+# MORPHOLOGICAL FEATURES (14, conforme a Fig. 1 do artigo)
 # ============================================================
 
 def morph_from_mask(bw, intensity_img=None):
+    # intensity_img mantido na assinatura por compatibilidade; nao e mais
+    # usado (sd_image foi removido para alinhar ao conjunto de 27 atributos).
     lab = label(bw > 0)
 
     props = [
@@ -217,12 +219,6 @@ def morph_from_mask(bw, intensity_img=None):
     else:
         morph_entropy = 0.0
 
-    if intensity_img is not None:
-        pixels = intensity_img[bw > 0]
-        sd_image = pixels.std() if len(pixels) else 0.0
-    else:
-        sd_image = 0.0
-
     shape_index = (
         perimeter_big / (4 * np.sqrt(area_big))
         if area_big > 0
@@ -251,15 +247,9 @@ def morph_from_mask(bw, intensity_img=None):
 
         "dispersion": dispersion,
 
-        "sd_image": sd_image,
-
         "shape_index": shape_index,
 
         "thin_ratio": circularity_i,
-
-        "solidity": big.solidity,
-
-        "extent": big.extent,
     }
 
 

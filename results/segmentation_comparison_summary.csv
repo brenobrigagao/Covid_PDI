@@ -1,5 +1,0 @@
-,accuracy,accuracy,macro_auc,macro_auc
-,mean,std,mean,std
-variant,,,,
-original,75.0595,2.1996,0.9143,0.011
-segmented,57.7976,2.8123,0.8131,0.0162

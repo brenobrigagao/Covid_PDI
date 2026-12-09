@@ -1,5 +1,5 @@
 ,bacterial,covid,normal,viral
-bacterial,30,1,3,10
-covid,5,31,1,2
+bacterial,30,0,4,10
+covid,6,30,1,2
 normal,1,3,36,1
-viral,19,0,3,22
+viral,18,0,4,22

@@ -94,49 +94,29 @@ def texture_features(img, mask):
 
     return {
         "contrast": (P * (i - j) ** 2).sum(),
-
-        # calculada, mas fora da lista TEXTURE da config (nao entra nos modelos)
         "dissimilarity": (P * np.abs(i - j)).sum(),
-
         "correlation": correlation,
-
         "energy": (P ** 2).sum(),
-
         "homogeneity": (
             P / (1 + np.abs(i - j))
         ).sum(),
-
         "glcm_mean": mu_i,
-
         "glcm_variance": var_i,
-
         "entropy": -(nz * np.log2(nz)).sum(),
-
         "idm": (
             P / (1 + (i - j) ** 2)
         ).sum(),
-
         "std": pixel_std,
-
         "smoothness": (
             1 - 1 / (1 + (pixel_std / 255) ** 2)
         ),
-
         "rms": np.sqrt((x ** 2).mean()),
-
         "skewness": sk,
-
         "kurtosis": ku,
     }
 
 
-# ============================================================
-# MORPHOLOGICAL FEATURES (14, conforme a Fig. 1 do artigo)
-# ============================================================
-
 def morph_from_mask(bw, intensity_img=None):
-    # intensity_img mantido na assinatura por compatibilidade; nao e mais
-    # usado (sd_image foi removido para alinhar ao conjunto de 27 atributos).
     lab = label(bw > 0)
 
     props = [
@@ -252,13 +232,11 @@ def morph_from_mask(bw, intensity_img=None):
         "thin_ratio": circularity_i,
     }
 
-
 def _ellipse(k):
     return cv2.getStructuringElement(
         cv2.MORPH_ELLIPSE,
         (k, k)
     )
-
 
 def morph_from_image(img):
     _, bw = cv2.threshold(
@@ -267,19 +245,16 @@ def morph_from_image(img):
         255,
         cv2.THRESH_BINARY + cv2.THRESH_OTSU
     )
-
     bw = cv2.morphologyEx(
         bw,
         cv2.MORPH_OPEN,
         _ellipse(7)
     )
-
     bw = cv2.morphologyEx(
         bw,
         cv2.MORPH_CLOSE,
         _ellipse(7)
     )
-
     return morph_from_mask(
         bw,
         intensity_img=img
